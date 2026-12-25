@@ -29,7 +29,7 @@ Using your personalized `n_geo`, `c`, `m`, `n_sort`, and `k_shift` printed by `p
 4. **`predict_insert_k_shifts_2n`**: Exact elements shifted right when calling `insert(k_shift, val)` on a list of length `2 * n_sort` *(Hint: $N - k$)*
 
 <!-- Do NOT rename the keys on the left of '='; replace TODO with exact integers -->
-- `predict_geo_copies_2n` = TODO
-- `predict_arith_copies_2n` = TODO
-- `predict_insertion_worst_shifts_2n` = TODO
-- `predict_insert_k_shifts_2n` = TODO
+- `predict_geo_copies_2n` = 1023
+- `predict_arith_copies_2n` = 3024
+- `predict_insertion_worst_shifts_2n` = 12,720
+- `predict_insert_k_shifts_2n` = 144
