@@ -11,11 +11,11 @@
 ## Part 1: Observed Values (from `python benchmark.py`) — 1 Point
 
 <!-- Do NOT rename the keys on the left of '='; replace TODO with exact integers -->
-- `geo_total_copies` = TODO
-- `arith_total_copies` = TODO
-- `insertion_best_comps` = TODO
-- `insertion_worst_shifts` = TODO
-- `insert_k_shifts` = TODO
+- `geo_total_copies` = 511
+- `arith_total_copies` = 728
+- `insertion_best_comps` = 79
+- `insertion_worst_shifts` = 3,160
+- `insert_k_shifts` = 64
 
 ---
 
