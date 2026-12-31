@@ -72,7 +72,6 @@ class DynamicArray:
         # TODO (Commit 3, then extend in Commit 4 for negative indices)
         if k < 0:
           k += self._n
-          return self._A[k]
         
         if not 0 <= k < self._n:
           raise IndexError('invalid index')  
