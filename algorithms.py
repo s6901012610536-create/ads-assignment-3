@@ -70,12 +70,12 @@ class DynamicArray:
             `k += self._n` before checking bounds (e.g., `arr[-1]` is the last item).
         """
         # TODO (Commit 3, then extend in Commit 4 for negative indices)
-        if not 0 <= k < self._n:
-          raise IndexError('invalid index')
-          
-        if -self._n <= k < 0:
+        if k < 0:
           k += self._n
           return self._A[k]
+        
+        if not 0 <= k < self._n:
+          raise IndexError('invalid index')  
         
         return self._A[k]
             
