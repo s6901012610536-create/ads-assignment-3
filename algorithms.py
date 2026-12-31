@@ -127,12 +127,11 @@ class DynamicArray:
         Target Time Complexity: O(n - k + 1)*
         """
         # TODO (Commit 4)
-        if not 0 <= k <= self._n:
+        if self._n < k or k < 0:
             raise IndexError('invalid index')
         
-        if 0 <= k <= self._n:
-            if self._n == self._capacity:
-                self._resize(2 * self._capacity)
+        if self._n == self._capacity:
+          self._resize(2 * self._capacity)
         
         for j in range(self._n , k , -1):
             self._A[j] = self._A[j - 1]
@@ -160,7 +159,6 @@ class DynamicArray:
 
         value = self._A[self._n - 1]
         self._A[self._n - 1] = None
-
         self._n -= 1
 
         if 0 < self._n < self._capacity // 4 and self._capacity > 1:
