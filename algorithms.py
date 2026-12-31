@@ -106,7 +106,7 @@ class DynamicArray:
         B = self._make_array(c)
 
         for k in range(self._n):
-            B_[k] = self._A[k]
+            B[k] = self._A[k]
 
         self._capacity = c
         self._A = B
