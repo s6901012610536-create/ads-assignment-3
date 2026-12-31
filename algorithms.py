@@ -102,9 +102,11 @@ class DynamicArray:
         """
         # TODO (Commit 3)
         B = self._make_array(c)
+
         for _ in range(self._n):
             b[_] = self._A[_]
         self._capacity = c
+
     # --- Commit 4 (Problem 2: insert & pop with shrinking) ---
 
     def insert(self, k: int, value: Any) -> None:
@@ -120,7 +122,17 @@ class DynamicArray:
         Target Time Complexity: O(n - k + 1)*
         """
         # TODO (Commit 4)
-        pass
+        if 0 <= k <= self._n:
+            if self._n == self._capacity:
+                self._resize(2 * self._capacity)
+        else:
+            raise IndexError('invalid index')
+
+        for j in range(self._n , k , -1):
+            self._A[j] = self._A[j - 1]
+
+        self._A[k] = value
+        self._n += 1
 
     def pop(self) -> Any:
         """Remove and return the last element, shrinking capacity when sparse.
@@ -137,9 +149,18 @@ class DynamicArray:
         Target Time Complexity: O(1)* amortized
         """
         # TODO (Commit 4)
-        pass
+        if self._n == 0:
+            raise IndexError('pop from empty DynamicArray')
 
+        value = self._A[self._n - 1]
+        self._A[self._n - 1] = None
 
+        self._n -= 1
+
+        if 0 < self._n < self._capacity // 4 and self._capacity > 1:
+            self._resize(self._capacity//2)
+
+        return value
 # ==============================================================================
 # COMMIT 5 (Problem 3): Stable In-Place Insertion Sort
 # ==============================================================================
@@ -165,4 +186,14 @@ def sort_records_insertion(records: list[tuple[Any, ...]], key_index: int = 0) -
     Target Time Complexity: O(n) best/nearly-sorted | O(n^2) worst | O(1) space
     """
     # TODO (Commit 5): Implement stable in-place Insertion Sort
-    pass
+    def sort_records_insertion(records: list[tuple], key_index: int = 0) -> None:
+      for i in range(1, len(records)):
+          current = records[i]
+          cur_key = current[key_index]
+          j = i
+
+          while j > 0 and records[j - 1][key_index] > cur_key:
+              records[j] = records[j - 1]
+              j -= 1
+
+          records[j] = current
